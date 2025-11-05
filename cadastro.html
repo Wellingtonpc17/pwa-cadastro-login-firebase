@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div class="form-container">
+        <form class="form" id="cadastro-form">
+            <h2>Cadastro</h2>
+            <input type="email" placeholder="E-mail" required>
+            <input type="password" placeholder="Senha" required>
+            <button type="submit">Cadastrar</button>
+            <p class="link">Já tem conta? <a href="login.html">Entrar</a></p>
+        </form>
+    </div>
+
+    <script type="module">
+        import { auth } from './firebase.js';
+        import FirebaseAuthService from './FirebaseAuthService.js';
+
+        const authService = new FirebaseAuthService(auth);
+        const form = document.getElementById('cadastro-form');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = form.querySelector('input[type="email"]').value.trim();
+            const senha = form.querySelector('input[type="password"]').value.trim();
+
+            try {
+                // Cria usuário
+                await authService.criarUsuarioComEmailESenha(email, senha);
+
+                // Faz logout imediato para não logar automaticamente
+                await authService.sair();
+
+                alert('Usuário cadastrado com sucesso! Faça login para continuar.');
+                window.location.href = 'login.html';
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</body>
+
+</html>

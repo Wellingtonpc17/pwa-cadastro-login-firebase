@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskToday App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#3a7d44">
+</head>
+
+<body>
+    <div class="welcome-container">
+        <div class="welcome-card">
+            <h1>Bem-vindo!</h1>
+            <div class="welcome-buttons">
+                <a href="login.html"><button>Login</button></a>
+                <a href="cadastro.html"><button>Cadastro</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registrado:', reg.scope))
+                    .catch(err => console.error('Falha ao registrar SW:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

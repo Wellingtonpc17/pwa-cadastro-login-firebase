@@ -1,0 +1,21 @@
+{
+    "name": "TaskToday App",
+    "short_name": "TaskToday",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#f0f7f2",
+    "theme_color": "#3a7d44",
+    "description": "Organize suas tarefas diárias de forma fácil e rápida!",
+    "icons": [
+        {
+            "src": "favicon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "favicon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div class="profile-container">
+        <div class="profile-card">
+            <h2>Bem-vindo, <span id="user-email"></span>!</h2>
+            <button id="logout-btn">Sair</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth } from './firebase.js';
+        import FirebaseAuthService from './FirebaseAuthService.js';
+
+        const authService = new FirebaseAuthService(auth);
+        const user = authService.getUsuarioAtual();
+        document.getElementById('user-email').textContent = user ? user.email : 'Usuário';
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await authService.sair();
+            window.location.href = 'index.html';
+        });
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</body>
+
+</html>

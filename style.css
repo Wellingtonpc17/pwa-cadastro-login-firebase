@@ -1,0 +1,112 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #a8e063, #56ab2f);
+}
+
+.form-container,
+.profile-container,
+.welcome-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form,
+.profile-card,
+.welcome-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 320px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.form:hover,
+.profile-card:hover,
+.welcome-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1,
+h2 {
+    margin-bottom: 25px;
+    color: #2c6e49;
+}
+
+.form input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid #cde4c7;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.form input:focus {
+    border-color: #56ab2f;
+    outline: none;
+    box-shadow: 0 0 5px #56ab2f;
+}
+
+.form button,
+.profile-card button,
+.welcome-card button {
+    width: 100%;
+    padding: 12px;
+    background-color: #56ab2f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-bottom: 10px;
+}
+
+.form button:hover,
+.profile-card button:hover,
+.welcome-card button:hover {
+    background-color: #3e8e24;
+    transform: scale(1.05);
+}
+
+.form .link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.form .link a {
+    color: #56ab2f;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.form .link a:hover {
+    text-decoration: underline;
+}
+
+.welcome-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.welcome-card p {
+    margin-bottom: 20px;
+    color: #333;
+}
